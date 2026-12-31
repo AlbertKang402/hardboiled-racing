@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>우주의 하드보일드 레이싱!</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230a0a0e'/><circle cx='28' cy='66' r='17' fill='none' stroke='%23ff2a3c' stroke-width='8'/><circle cx='74' cy='66' r='17' fill='none' stroke='%23ff2a3c' stroke-width='8'/><path d='M28 66l18-26h22l10 26M46 40l-8-10' fill='none' stroke='%23fff' stroke-width='7'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{
+"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+"@dimforge/rapier3d-compat":"https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.14.0/+esm"}}</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="huds" hidden></div>
+<canvas id="map" width="360" height="360" hidden></canvas>
+<div id="big" aria-live="polite"></div>
+<div id="load">비 내리는 도시를 짓는 중…</div>
+
+<section id="title" hidden>
+  <h1><span>우주의</span><span>하드보일드</span><span>레이싱!</span></h1>
+  <p>비 오는 밤, 이 도시의 주인은 하나뿐이다.</p>
+  <div class="row"><button data-n="1"><b>1명</b>우주 혼자 달린다</button><button data-n="2"><b>2명</b>우주와 아빠가 붙는다</button></div>
+</section>
+
+<section id="mode" hidden>
+  <h2>오늘 밤은 어떻게 붙을까?</h2>
+  <div class="row"><button data-m="battle"><b>숨바꼭질 대결</b>골목에 숨고, 찾아내서 때린다. 3분 안에 다섯 번 먼저 쓰러뜨리면 승리.</button><button data-m="race"><b>레이싱</b>도시를 세 바퀴. 먼저 들어오면 승리.</button></div>
+</section>
+
+<section id="select" hidden></section>
+
+<section id="pause" class="sheet" hidden>
+  <h2>잠깐 멈춤</h2>
+  <button class="main" data-act="resume">계속 달리기</button>
+  <button data-act="again">처음부터 다시</button>
+  <button data-act="bikes">오토바이 바꾸기</button>
+  <button data-act="home">첫 화면으로</button>
+  <button data-act="mute" class="mute">소리 끄기</button>
+</section>
+
+<section id="over" class="sheet" hidden>
+  <h2 id="ovT"></h2>
+  <ol id="ovL"></ol>
+  <button class="main" data-act="again">한 판 더</button>
+  <button data-act="bikes">오토바이 바꾸기</button>
+  <button data-act="home">첫 화면으로</button>
+</section>
+<button id="stop" data-act="pause" aria-label="잠깐 멈춤" hidden>Ⅱ</button>
+<script>window.JOYSTICK = {"players": [{"left": "KeyA", "right": "KeyD", "btn": {"A": "KeyQ"}}, {"left": "KeyJ", "right": "KeyL", "btn": {"A": "KeyU"}}], "menus": [{"sel": "#pause", "def": ".main", "pause": true}, {"sel": "#over", "def": ".main"}, {"sel": "#select", "mode": "pick"}, {"sel": "#mode"}, {"sel": "#title"}], "hint": "스틱으로 방향, A나 RT로 가속, B나 LT로 브레이크, X로 공격, Y로 부스트"};</script>
+<script src="src/joystick.js"></script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
